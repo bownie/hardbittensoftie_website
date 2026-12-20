@@ -109,7 +109,7 @@ const structuredData = {
         <img
           src="/human-software-cover-320.jpg"
           srcset="/human-software-cover-320.jpg 320w, /human-software-cover-v7.jpg 640w"
-          sizes="(min-width: 640px) 176px, 128px"
+          sizes="(min-width: 640px) 176px, min(72vw, 320px)"
           alt="Cover artwork for the debut novel Human Software"
           loading="lazy"
         />
@@ -283,7 +283,7 @@ const structuredData = {
   }
 
   .earlier-book__cover {
-    width: 8rem;
+    width: min(72vw, 320px);
   }
 
   .earlier-book__title {
