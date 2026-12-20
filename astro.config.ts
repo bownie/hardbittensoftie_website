@@ -66,15 +66,6 @@ export default defineConfig({
       subsets: ["latin"],
     },
     {
-      name: "Fraunces",
-      cssVariable: "--font-fraunces",
-      provider: fontProviders.google(),
-      fallbacks: ["Georgia", "serif"],
-      weights: [500, 600],
-      styles: ["normal"],
-      subsets: ["latin"],
-    },
-    {
       name: "EB Garamond",
       cssVariable: "--font-eb-garamond",
       provider: fontProviders.google(),

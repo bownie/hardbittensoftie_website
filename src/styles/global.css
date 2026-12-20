@@ -2,8 +2,6 @@
 @import "./theme.css";
 @import "./typography.css";
 
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
-
 @layer base {
   * {
     @apply border-border outline-accent/75;
@@ -53,9 +51,9 @@
   h5,
   h6,
   .site-title {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-weight: 500;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
   }
 
   button,

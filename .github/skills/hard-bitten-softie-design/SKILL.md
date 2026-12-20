@@ -6,9 +6,8 @@ description: Design and implement the Hard-Bitten Softie website in keeping with
 # Hard-Bitten Softie: website design system
 
 The website tag is 'Hard-Bitten Softie' but the domain name is
-now richardwbownauthor.com.  This is an author site for Richard W. Bown, a writer and software engineer. The site is not a consultancy pitch, résumé, or technology publication; it is a literary-author site
+now richardwbownauthor.com. This is an author site for Richard W. Bown, a writer and software engineer. The site is not a consultancy pitch, résumé, or technology publication; it is a literary-author site
 showcasing Richard's novels and the human concerns behind them. The site is built with Astro and Tailwind CSS, and it is deployed to GitHub Pages.
-
 
 ## 1. Message and purpose
 
@@ -24,7 +23,6 @@ The user is a reader of contemporary literery-leaning fiction. They like to be c
 ### What the site is for
 
 The user should experience a feeling of contentment and general warmth on landing on the page. The author is a person that they want to get to know through their work, and that his work is subtle, careful and thoughtful. The user should immediately notice that the books are clean, well designed and look competent. The books are the star.
-
 
 ### Themes and voice
 
@@ -61,19 +59,32 @@ These are useful working assumptions from the current content and interactions, 
 ### Tone and visual restraint
 
 - Warm, grounded, literary, human and confident.
-- Use the warm near-black, off-white, and terracotta palette; the alternate light theme should retain the same warmth and contrast.
+- Use one fixed warm near-black, off-white, and terracotta palette. Do not add a light/dark theme switch.
 - No gradients, excessive rounded cards, generic SaaS styling, excessive
   animation, or decorative icons without a clear purpose.
-- Use icons only where they aid a familiar control, such as menu, search, or theme switching. Do not let them compete with titles, words, or book covers.
+- Use icons only where they aid a familiar control, such as the mobile menu or search. Do not let them compete with titles, words, or book covers.
 - Avoid cold blue product palettes, glossy effects, oversized interface chrome, and unnecessary visual novelty.
 
 ### Typography
 
-- Confident and simple. Sans-serif for headings and body text, with a serif for occasional definition or literary detail.
-- Keep heading hierarchy, line length, and line spacing comfortable and breathable.
-- Don't mix typefaces unnecessarily, keep consistent sizes and weights.
+- Use DM Sans for headings and body text: clear, confident, and consistent.
+- Use EB Garamond sparingly for an occasional literary detail, such as a featured-book hook. It should remain an accent, not a second voice.
+- Keep heading hierarchy, line length, and line spacing comfortable and breathable. Establish hierarchy with size, weight, and whitespace rather than extra typefaces.
 - Avoid introducing another typeface unless there is a specific, compelling editorial reason.
 
 ### Color palette
 
-TBD - let's keep the palette warm, grounded, and literary. Use the existing warm near-black, off-white, and terracotta palette as a base. Ensure that the alternate light theme retains the same warmth and contrast. Avoid cold blue product palettes and glossy effects.
+Use one fixed warm-dark theme throughout the site. These are the current tokens
+in `src/styles/theme.css`; reuse them rather than adding one-off colors.
+
+| Token             | Value     |
+| ----------------- | --------- |
+| Background        | `#27231f` |
+| Foreground        | `#f1eadf` |
+| Accent            | `#e08a68` |
+| Accent foreground | `#27231f` |
+| Muted surface     | `#474038` |
+| Muted text        | `#bdb2a4` |
+| Border            | `#6d5e50` |
+
+Avoid cold blue product palettes, pure black and white, and glossy effects.
