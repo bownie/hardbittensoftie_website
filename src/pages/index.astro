@@ -21,7 +21,7 @@ const structuredData = {
       "@id": `${siteUrl}/#person`,
       name: "Richard W. Bown",
       url: `${siteUrl}/`,
-      jobTitle: "Novelist and software engineer",
+      jobTitle: "Novelist",
       image: `${siteUrl}/richardwbown-portrait-768.jpg`,
       sameAs: [
         "https://bsky.app/profile/bownie.bsky.social",
@@ -52,8 +52,8 @@ const structuredData = {
 ---
 
 <Layout
-  title="Richard W. Bown | Novelist & Software Engineer"
-  ogImageAlt="Richard W. Bown, novelist and software engineer, beside his portrait and the line: stories about what we build, what it costs, and the consequences of being human at work."
+  title="Richard W. Bown | Novelist"
+  ogImageAlt="Richard W. Bown, author of Human Software and One More Island."
   ogImageWidth={1200}
   ogImageHeight={630}
 >
@@ -63,31 +63,6 @@ const structuredData = {
     set:html={JSON.stringify(structuredData)}
   />
   <main id="main-content" class="app-layout home-main">
-    <section class="author-intro" aria-labelledby="author-name">
-      <div>
-        <p class="eyebrow">Novelist · software engineer</p>
-        <h1 id="author-name" class="author-intro__title">Richard W. Bown</h1>
-        <p class="author-intro__tagline">
-          Hard-bitten by three decades of corporate IT. Still a softie about
-          people, place, and a good story.
-        </p>
-        <p class="author-intro__summary">
-          Stories about the things we build, the people we ignore, and what it
-          all costs.
-        </p>
-      </div>
-      <img
-        src="/richardwbown-portrait-768.jpg"
-        srcset="/richardwbown-portrait-192.jpg 192w, /richardwbown-portrait-768.jpg 768w"
-        sizes="(min-width: 640px) 112px, 80px"
-        width="192"
-        height="192"
-        alt="Richard W. Bown"
-        class="author-intro__portrait"
-        loading="lazy"
-      />
-    </section>
-
     <article id="books" class="featured-book" aria-labelledby="island-title">
       <button
         class="book-cover featured-book__cover"
@@ -105,7 +80,7 @@ const structuredData = {
       </button>
       <div class="featured-book__copy">
         <p class="eyebrow">A novel · Coming spring 2027</p>
-        <h2 id="island-title" class="featured-book__title">One More Island</h2>
+        <h1 id="island-title" class="featured-book__title">One More Island</h1>
         <p class="featured-book__hook">
           Peter came back to live the quiet life. Why is he so restless?
         </p>
@@ -158,6 +133,30 @@ const structuredData = {
       </div>
     </section>
 
+    <section id="about" class="author-note" aria-labelledby="author-note-title">
+      <img
+        src="/richardwbown-portrait-768.jpg"
+        srcset="/richardwbown-portrait-192.jpg 192w, /richardwbown-portrait-768.jpg 768w"
+        sizes="(min-width: 640px) 176px, 128px"
+        width="192"
+        height="192"
+        alt="Richard W. Bown"
+        class="author-note__portrait"
+        loading="lazy"
+      />
+      <div>
+        <p class="eyebrow">A little about me</p>
+        <h2 id="author-note-title" class="author-note__title">
+          Richard W. Bown
+        </h2>
+        <p class="author-note__copy">
+          I'm a novelist drawn to the choices that shape a life: who we love,
+          where we belong, and what we owe each other. I write thoughtful, human
+          stories about people finding their way through change.
+        </p>
+      </div>
+    </section>
+
     <section id="newsletter-signup" class="newsletter-section">
       <NewsletterSignup
         title="A note, now and then"
@@ -183,16 +182,6 @@ const structuredData = {
     padding-bottom: clamp(4rem, 9vw, 8rem);
   }
 
-  .author-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 5rem;
-    align-items: center;
-    gap: 1.25rem;
-    max-width: 900px;
-    margin: 0 auto;
-    padding-block: clamp(3.5rem, 8vw, 6.5rem);
-  }
-
   .eyebrow {
     margin: 0;
     color: var(--accent);
@@ -201,36 +190,6 @@ const structuredData = {
     letter-spacing: 0.13em;
     line-height: 1.5;
     text-transform: uppercase;
-  }
-
-  .author-intro__title {
-    margin: 0.65rem 0 0;
-    color: var(--foreground);
-    font-size: clamp(2.6rem, 7vw, 5rem);
-    font-weight: 500;
-    line-height: 0.98;
-  }
-
-  .author-intro__tagline {
-    max-width: 35ch;
-    margin: 1.5rem 0 0;
-    font-size: clamp(1.05rem, 2.4vw, 1.35rem);
-    line-height: 1.55;
-  }
-
-  .author-intro__summary {
-    max-width: 45ch;
-    margin: 0.85rem 0 0;
-    color: var(--muted-foreground);
-    font-size: 0.95rem;
-    line-height: 1.7;
-  }
-
-  .author-intro__portrait {
-    width: 5rem;
-    height: 6rem;
-    object-fit: cover;
-    object-position: center top;
   }
 
   .featured-book {
@@ -273,6 +232,7 @@ const structuredData = {
     color: var(--foreground);
     font-size: clamp(2.5rem, 5vw, 3.75rem);
     font-weight: 500;
+    letter-spacing: 0.01em;
     line-height: 1;
   }
 
@@ -333,6 +293,40 @@ const structuredData = {
     line-height: 1.1;
   }
 
+  .author-note {
+    display: grid;
+    justify-items: center;
+    gap: 2rem;
+    max-width: 820px;
+    margin: 0 auto;
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+    border-top: 1px solid var(--border);
+  }
+
+  .author-note__portrait {
+    width: 8rem;
+    height: 9.5rem;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .author-note__title {
+    margin: 0.75rem 0 0;
+    color: var(--foreground);
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    line-height: 1.1;
+  }
+
+  .author-note__copy {
+    max-width: 55ch;
+    margin: 1rem 0 0;
+    color: var(--muted-foreground);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
   .newsletter-section {
     max-width: 900px;
     margin: 0 auto;
@@ -340,16 +334,6 @@ const structuredData = {
   }
 
   @media (min-width: 640px) {
-    .author-intro {
-      grid-template-columns: minmax(0, 1fr) 7rem;
-      gap: 2rem;
-    }
-
-    .author-intro__portrait {
-      width: 7rem;
-      height: 8.5rem;
-    }
-
     .earlier-book {
       grid-template-columns: 11rem minmax(0, 1fr);
       justify-items: start;
@@ -359,6 +343,18 @@ const structuredData = {
 
     .earlier-book__cover {
       width: 11rem;
+    }
+
+    .author-note {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      justify-items: start;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .author-note__portrait {
+      width: 11rem;
+      height: 13rem;
     }
   }
 

@@ -24,13 +24,11 @@ const {
   title = site.title,
   description = site.description,
   ogImage = resolveDefaultOgImagePath(config),
-  ogImageAlt = `${site.author}, novelist and software engineer.`,
+  ogImageAlt = `${site.author}, novelist.`,
   ogImageWidth,
   ogImageHeight,
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
 } = Astro.props;
-
-const isHome = Astro.url.pathname === "/";
 
 const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url);
 ---
@@ -115,7 +113,7 @@ const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url);
   <body
     class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
   >
-    <Header showTitle={!isHome} />
+    <Header showTitle={true} />
     <slot />
     <CookieConsent gaId={site.googleTagId} />
   </body>

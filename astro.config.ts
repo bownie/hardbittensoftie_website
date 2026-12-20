@@ -21,6 +21,7 @@ export default defineConfig({
   site: config.site.url,
   redirects: {
     "/writing": "/",
+    "/about": "/#about",
   },
   integrations: [
     mdx(),

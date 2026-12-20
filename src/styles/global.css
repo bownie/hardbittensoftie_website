@@ -56,6 +56,10 @@
     letter-spacing: -0.035em;
   }
 
+  .site-title {
+    letter-spacing: 0.015em;
+  }
+
   button,
   input,
   textarea,

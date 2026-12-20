@@ -6,15 +6,13 @@ description: Design and implement the Hard-Bitten Softie website in keeping with
 # Hard-Bitten Softie: website design system
 
 The website tag is 'Hard-Bitten Softie' but the domain name is
-now richardwbownauthor.com. This is an author site for Richard W. Bown, a writer and software engineer. The site is not a consultancy pitch, résumé, or technology publication; it is a literary-author site
-showcasing Richard's novels and the human concerns behind them. The site is built with Astro and Tailwind CSS, and it is deployed to GitHub Pages.
+now richardwbownauthor.com. This is an author site for novelist Richard W. Bown. His years in software are context, not the site's headline or identity. The site is not a consultancy pitch, résumé, or technology publication; it is a literary-author site showcasing Richard's novels and the human concerns behind them. The site is built with Astro and Tailwind CSS, and it is deployed to GitHub Pages.
 
 ## 1. Message and purpose
 
 ### Core positioning
 
-Author site for Richard W. Bown, a contemporary literary fiction author. The site is designed to showcase his novels and gently
-introduce readers to his work.
+Author site for Richard W. Bown, a contemporary literary fiction author. The site is designed to make his novels the main focus, then gently introduce readers to the person behind them.
 
 ### Who is this site for?
 
@@ -52,13 +50,14 @@ These are useful working assumptions from the current content and interactions, 
 - Build a literary, independent-author atmosphere: understated, personal, and shaped by words and book artwork.
 - Give content a clear reading order and generous breathing room. Let a few deliberate typographic moments carry the identity.
 - Treat the books as the stars: use their covers, concise hooks, human stakes, and clear paths to their own sites.
+- Put the books before the author's portrait and biography. Keep the author introduction concise, personal, and after the books.
 - Prefer simple, purposeful page compositions to repeated generic cards,
   dashboards, badges, or product-marketing sections.
 - Keep surfaces mostly flat and square-edged. A border or background panel should clarify a section, not make every item look like a component tile.
 
 ### Tone and visual restraint
 
-- Warm, grounded, literary, human and confident.
+- Warm, grounded, literary, human and confident. Introduce Richard first as an author; keep his technology career in the background.
 - Use one fixed warm near-black, off-white, and terracotta palette. Do not add a light/dark theme switch.
 - No gradients, excessive rounded cards, generic SaaS styling, excessive
   animation, or decorative icons without a clear purpose.
