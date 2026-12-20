@@ -21,6 +21,7 @@ export default defineConfig({
   site: config.site.url,
   redirects: {
     "/writing": "/",
+    "/about": "/#about",
   },
   integrations: [
     mdx(),
@@ -62,15 +63,6 @@ export default defineConfig({
       provider: fontProviders.google(),
       fallbacks: ["Helvetica", "sans-serif"],
       weights: [400, 500, 600, 700],
-      styles: ["normal"],
-      subsets: ["latin"],
-    },
-    {
-      name: "Fraunces",
-      cssVariable: "--font-fraunces",
-      provider: fontProviders.google(),
-      fallbacks: ["Georgia", "serif"],
-      weights: [500, 600],
       styles: ["normal"],
       subsets: ["latin"],
     },
