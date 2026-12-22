@@ -1,0 +1,276 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Footer from "@/components/Footer.astro";
+
+type Props = {
+  title: string;
+  description: string;
+  bookTitle: string;
+  eyebrow: string;
+  hook: string;
+  lede: string;
+  cover: {
+    src: string;
+    srcSet: string;
+    sizes: string;
+    alt: string;
+  };
+  bookSiteUrl: string;
+  bookSiteLabel: string;
+};
+
+const {
+  title,
+  description,
+  bookTitle,
+  eyebrow,
+  hook,
+  lede,
+  cover,
+  bookSiteUrl,
+  bookSiteLabel,
+} = Astro.props;
+
+const siteUrl = "https://richardwbownauthor.com";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Book",
+  name: bookTitle,
+  author: { "@type": "Person", name: "Richard W. Bown", url: `${siteUrl}/` },
+  url: `${siteUrl}${Astro.url.pathname}`,
+  sameAs: bookSiteUrl,
+  image: `${siteUrl}${cover.src}`,
+  description,
+};
+---
+
+<Layout
+  {title}
+  {description}
+  ogImage={cover.src}
+  ogImageAlt={`Cover artwork for ${bookTitle} by Richard W. Bown`}
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData)}
+  />
+  <main id="main-content" class="book-page app-layout">
+    <p class="book-page__back">
+      <a href="/#books">Books</a>
+    </p>
+
+    <article class="book-hero">
+      <img
+        class="book-hero__cover"
+        src={cover.src}
+        srcset={cover.srcSet}
+        sizes={cover.sizes}
+        alt={cover.alt}
+        fetchpriority="high"
+      />
+      <div class="book-hero__copy">
+        <p class="eyebrow">{eyebrow}</p>
+        <h1 class="book-hero__title">{bookTitle}</h1>
+        <p class="book-hero__hook">{hook}</p>
+        <p class="book-hero__lede">{lede}</p>
+        <p class="book-hero__links">
+          <a href={bookSiteUrl}>{bookSiteLabel}</a>
+        </p>
+      </div>
+    </article>
+
+    <div class="book-body">
+      <slot />
+      <p class="book-body__back">
+        <a href="/#books">All books by Richard W. Bown</a>
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .book-page {
+    padding-bottom: clamp(4rem, 9vw, 8rem);
+  }
+
+  .book-page__back {
+    margin: 2rem 0 0;
+    font-size: 0.85rem;
+  }
+
+  .book-page__back a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 1px;
+  }
+
+  .book-page__back a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .book-hero {
+    display: grid;
+    justify-items: center;
+    gap: 2.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+    border-top: 1px solid var(--border);
+  }
+
+  .book-hero__cover {
+    display: block;
+    width: min(72vw, 320px);
+    max-width: 100%;
+    height: auto;
+    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 28%);
+  }
+
+  .book-hero__copy {
+    width: 100%;
+    max-width: 34rem;
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .book-hero__title {
+    margin: 1rem 0 0;
+    color: var(--foreground);
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1;
+  }
+
+  .book-hero__hook {
+    max-width: 30ch;
+    margin: 1.4rem 0 0;
+    color: var(--foreground);
+    font-family: var(--font-literary);
+    font-size: clamp(1.45rem, 3vw, 1.9rem);
+    line-height: 1.35;
+  }
+
+  .book-hero__lede {
+    max-width: 58ch;
+    margin: 1.2rem 0 0;
+    color: var(--muted-foreground);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .book-hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+    margin: 1.6rem 0 0;
+  }
+
+  .book-hero__links a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 1px;
+  }
+
+  .book-hero__links a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .book-body {
+    max-width: 44rem;
+    margin: clamp(3rem, 6vw, 5rem) auto 0;
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--border);
+  }
+
+  .book-body :global(h2) {
+    margin: clamp(2rem, 4vw, 2.75rem) 0 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .book-body :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .book-body :global(p) {
+    max-width: 58ch;
+    margin: 0.9rem 0 0;
+    color: var(--muted-foreground);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .book-body :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 1px;
+  }
+
+  .book-body :global(a:hover) {
+    text-decoration-thickness: 2px;
+  }
+
+  .book-body :global(blockquote) {
+    max-width: 58ch;
+    margin: 1.4rem 0 0;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--accent);
+    color: var(--foreground);
+    font-family: var(--font-literary);
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .book-body :global(blockquote p) {
+    max-width: none;
+    margin: 0;
+    color: inherit;
+    font: inherit;
+  }
+
+  .book-body :global(.cite) {
+    margin: 0.6rem 0 0;
+    font-size: 0.85rem;
+  }
+
+  .book-body__back {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem) !important;
+  }
+
+  @media (min-width: 760px) {
+    .book-hero {
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      align-items: center;
+      justify-items: stretch;
+      gap: clamp(3rem, 7vw, 6.5rem);
+    }
+
+    .book-hero__cover {
+      width: 100%;
+    }
+
+    .book-hero__copy {
+      justify-self: start;
+    }
+  }
+</style>
