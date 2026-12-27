@@ -68,6 +68,12 @@ const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url);
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
     <link rel="sitemap" href={getAssetPath("sitemap-index.xml")} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${site.title} | Writing`}
+      href={getAssetPath("rss.xml")}
+    />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
