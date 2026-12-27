@@ -85,6 +85,14 @@ const isActive = (path: string) => {
           <a href={`${getRelativeLocaleUrl(locale, "")}#books`}>Books</a>
         </li>
         <li>
+          <a
+            href={getRelativeLocaleUrl(locale, "writing")}
+            class:list={{ "active-nav": isActive("/writing") }}
+          >
+            Writing
+          </a>
+        </li>
+        <li>
           <a href={`${getRelativeLocaleUrl(locale, "")}#about`}>
             {t.nav.about}
           </a>

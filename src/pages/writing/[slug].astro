@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Footer from "@/components/Footer.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout
+  title={`${post.data.title} | Richard W. Bown`}
+  description={post.data.description}
+>
+  <Breadcrumb />
+  <main id="main-content" class="app-layout pt-8 pb-16 sm:pt-10 sm:pb-20">
+    <article class="mx-auto max-w-2xl">
+      <header class="mb-10">
+        <h1
+          class="text-4xl leading-tight font-medium tracking-tight sm:text-5xl"
+        >
+          {post.data.title}
+        </h1>
+        <p class="mb-3 text-sm text-muted-foreground">
+          <time datetime={post.data.pubDatetime.toISOString()}>
+            {
+              post.data.pubDatetime.toLocaleDateString("en", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+                timeZone: "UTC",
+              })
+            }
+          </time>
+          {post.data.draft && " · Draft"}
+        </p>
+      </header>
+      <div class="app-prose font-literary text-[1.2rem] leading-[1.75]">
+        <Content />
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
