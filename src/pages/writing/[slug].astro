@@ -44,7 +44,12 @@ const { Content } = await render(post);
           {post.data.draft && " · Draft"}
         </p>
       </header>
-      <div class="app-prose font-literary text-[1.2rem] leading-[1.75]">
+      <div
+        class:list={[
+          "app-prose text-[1.2rem] leading-[1.75]",
+          post.data.category === "reviews" ? "font-app" : "font-literary",
+        ]}
+      >
         <Content />
       </div>
     </article>

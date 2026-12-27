@@ -18,14 +18,16 @@ const posts = (await getCollection("posts")).sort(
   <main id="main-content" class="app-layout py-12 sm:py-16">
     <header class="max-w-2xl border-b border-border pb-8">
       <h1 class="text-2xl leading-tight font-medium tracking-tight sm:text-5xl">
-        Notes from the desk
+        Notes from my desk
       </h1>
       <p class="mt-5">
+        I share pieces of writing as well as occasional reviews. If you like you
+        can
         <a
           class="text-accent underline underline-offset-4"
           href={getAssetPath("rss.xml")}
         >
-          Subscribe via RSS
+          subscribe via RSS
         </a>
       </p>
     </header>
@@ -44,6 +46,14 @@ const posts = (await getCollection("posts")).sort(
                     timeZone: "UTC",
                   })}
                 </time>
+                {post.data.category && (
+                  <>
+                    {" · "}
+                    <span class="text-xs font-medium tracking-[0.12em] text-accent uppercase">
+                      {post.data.category}
+                    </span>
+                  </>
+                )}
                 {post.data.draft && " · Draft"}
               </p>
               <h2 class="text-2xl leading-snug font-medium sm:text-3xl">
