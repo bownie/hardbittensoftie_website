@@ -5,6 +5,7 @@ title: "Memories Are All We Ever Had"
 draft: false
 tags:
   - writing
+category: fiction
 description: "When our mother died, she took a piece of us with her."
 ---
 
