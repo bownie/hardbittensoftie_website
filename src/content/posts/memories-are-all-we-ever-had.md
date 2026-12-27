@@ -22,7 +22,7 @@ moved.
 
 But this time it felt different.
 
-The house was imperfect. Disorderd. Not unpacked. She had already been 
+The house was imperfect. Disorderd. Not unpacked. She had already been
 there for a few months and it was clear that you'd not done the things that
 she needed to make the place hers. And the worst part about it was, that neither
 she, nor you, cared. But I noticed. And when she cooked for me, the eggs
@@ -35,10 +35,10 @@ things done right even though I knew his ways.
 
 I was too naive to be here, but likewise, my sisters and my other brother
 didn't want or didn't know to interfere. They assumed everything was ok or
-that I should make the call. In the end, I was here. I was making the call. 
+that I should make the call. In the end, I was here. I was making the call.
 
 It was just you and I now. But I had to say the words that meant that that we
-would never speak again. The next time I would see you, you'd be in a box on a 
+would never speak again. The next time I would see you, you'd be in a box on a
 Spanish hillside, waiting for me, your brother and your son to arrive so that
 the funeraria could complete the cremation. We were late but he was  
 understanding and so polite and then, with the push of a button, you were gone.
@@ -46,7 +46,7 @@ understanding and so polite and then, with the push of a button, you were gone.
 Just like that.
 
 The last time I walked with her through the sculpture park, I saw just how she
-had become. The woman who moved house a million times and powered through your 
+had become. The woman who moved house a million times and powered through your
 rages and my disappointments and depressions and all of those moments in between.
 The crosswords and the cross words. The bottles of red wine that flowed between us and the distance that only ever grew while the music, oh the music, kept us all
 pointed silently toward the stars.
